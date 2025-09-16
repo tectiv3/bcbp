@@ -2,6 +2,11 @@
     "name": "tectiv3/bcbp",
     "description": "Barcoded boarding pass encoder/decoder in PHP",
     "type": "library",
+    "license": "MIT",
+    "support": {
+        "issues": "https://github.com/tectiv3/bcbp/issues",
+        "source": "https://github.com/tectiv3/bcbp"
+    },
     "require": {
         "php": "^8.1"
     },
