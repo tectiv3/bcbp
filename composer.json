@@ -1,0 +1,22 @@
+{
+    "name": "tectiv3/bcbp",
+    "description": "Barcoded boarding pass encoder/decoder in PHP",
+    "type": "library",
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11"
+    },
+    "autoload": {
+        "psr-4": {
+            "Bcbp\\": "src/"
+        },
+        "files": [
+            "src/functions.php"
+        ]
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}
