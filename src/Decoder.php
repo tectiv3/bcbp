@@ -304,7 +304,16 @@ final class Decoder
                 $flightDate = Utils::dayOfYearToDate($dayOfYear, false, $issuanceYear);
 
                 if ($flightDate < $issuanceDate) {
-                    $flightDate = Utils::dayOfYearToDate($dayOfYear, false, $issuanceYear + 1);
+                    $diffDays = (int) $issuanceDate->diff($flightDate)->days;
+                    // Only bump year for Dec→Jan rollovers (large gaps),
+                    // not for small differences caused by timezone offsets or late re-issuance
+                    if ($diffDays > 30) {
+                        $flightDate = Utils::dayOfYearToDate(
+                            $dayOfYear,
+                            false,
+                            $issuanceYear + 1
+                        );
+                    }
                 }
 
                 $bcbp['data']['legs'][$index]['flightDate'] = $flightDate;
